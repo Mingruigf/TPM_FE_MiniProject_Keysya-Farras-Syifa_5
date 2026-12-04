@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NavyMart - Login & Registration</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+Antique:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+
+    <div class="background"></div>
+
+    <div class="top-nav">
+        <button id="switchBtn" onclick="switchForm()">
+            Register
+        </button>
+    </div>
+
+    <main class="main-container">
+
+        <div class="auth-card">
+
+            <div class="image-section">
+                <img src="assets/onloginbox.jpg" alt="Blue Flowers">
+            </div>
+
+            <div class="form-section">
+
+                <form id="loginForm" class="auth-form">
+
+                    <h1>
+                        Log in to <span>NavyMart</span>
+                    </h1>
+
+                    <p class="subtitle">
+                        Welcome back! Please enter your details.
+                    </p>
+
+                    <div class="form-group">
+                        <label for="loginEmail">EMAIL ADDRESS</label>
+
+                        <input
+                            type="email"
+                            id="loginEmail"
+                            placeholder="johndoe@example.com"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loginPassword">PASSWORD</label>
+
+                        <input
+                            type="password"
+                            id="loginPassword"
+                            placeholder="Enter your password"
+                            required
+                        >
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="remember">
+
+                        <label for="remember">
+                            Remember Me
+                        </label>
+                    </div>
+
+                    <button type="submit" class="primary-btn">
+                        PROCEED
+                    </button>
+
+                    <div class="divider">
+                        <span>OR</span>
+                    </div>
+
+                    <div class="social-login">
+                        <a href="#" aria-label="Google">
+                            <img src="assets/google.png" alt="">
+                        </a>
+
+                        <a href="#" aria-label="Apple">
+                            <img src="assets/apple.png" alt="">
+                        </a>
+
+                        <a href="#" aria-label="Facebook">
+                            <img src="assets/facebook.png" alt="">
+                        </a>
+                    </div>
+
+                </form>
+
+
+                <form id="registerForm" class="auth-form hidden">
+
+                    <h1>Registration</h1>
+
+                    <div class="register-fields">
+
+                        <div class="form-group">
+                            <label for="firstName">FIRST NAME</label>
+
+                            <input
+                                type="text"
+                                id="firstName"
+                                placeholder="John"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="registerEmail">EMAIL ADDRESS</label>
+
+                            <input
+                                type="email"
+                                id="registerEmail"
+                                placeholder="johndoe@example.com"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="registerPassword">PASSWORD</label>
+
+                            <input
+                                type="password"
+                                id="registerPassword"
+                                placeholder="Enter your password"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirmPassword">CONFIRM PASSWORD</label>
+
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                placeholder="Confirm your password"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <div class="checkbox-group terms">
+                        <input type="checkbox" id="terms" required>
+
+                        <label for="terms">
+                            I agree to the Terms of Service and Privacy Policy.
+                        </label>
+                    </div>
+
+                    <button type="submit" class="primary-btn">
+                        CREATE AN ACCOUNT
+                    </button>
+
+                    <div class="divider">
+                        <span>OR</span>
+                    </div>
+
+                     <div class="social-login">
+                        <a href="#" aria-label="Google">
+                            <img src="assets/google.png" alt="">
+                        </a>
+
+                        <a href="#" aria-label="Apple">
+                            <img src="assets/apple.png" alt="">
+                        </a>
+
+                        <a href="#" aria-label="Facebook">
+                            <img src="assets/facebook.png" alt="">
+                        </a>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <footer>
+            © 2025 - 2026 All Rights Reserved NavyMart
+        </footer>
+
+    </main>
+
+
+    <script>
+
+        const loginForm = document.getElementById("loginForm");
+        const registerForm = document.getElementById("registerForm");
+        const switchBtn = document.getElementById("switchBtn");
+
+        function switchForm() {
+
+            loginForm.classList.toggle("hidden");
+            registerForm.classList.toggle("hidden");
+
+            if (registerForm.classList.contains("hidden")) {
+                switchBtn.textContent = "Register";
+            } else {
+                switchBtn.textContent = "LOGIN";
+            }
+
+        }
+
+        loginForm.addEventListener("submit", function(e) {
+            e.preventDefault();
+            alert("Login form submitted!");
+        });
+
+        registerForm.addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const password = document.getElementById("registerPassword").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+
+            if (password !== confirmPassword) {
+                alert("Password dan Confirm Password tidak sama!");
+                return;
+            }
+
+            alert("Registration form submitted!");
+        });
+
+    </script>
+
+</body>
+</html>
